@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121418">
+  <title>SiteCraft - Visual Website Builder</title>
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="canvas-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◆</span><span class="brand-name">SiteCraft</span></div>
+    <button class="tb-btn" data-action="projects" title="Your projects">Projects</button>
+    <input id="project-name" class="project-name" aria-label="Project name" spellcheck="false">
+    <select id="page-select" class="page-select" aria-label="Current page"></select>
+    <div class="spacer"></div>
+    <span id="save-status" class="save-status"></span>
+    <div class="tb-group">
+      <button class="tb-btn icon" data-action="undo" title="Undo (Ctrl+Z)">↶</button>
+      <button class="tb-btn icon" data-action="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+    </div>
+    <div class="tb-group zoom-group">
+      <button class="tb-btn icon" data-action="zoom-out" title="Zoom out">−</button>
+      <button class="tb-btn zoom-label" data-action="zoom-fit" id="zoom-label" title="Fit to screen">100%</button>
+      <button class="tb-btn icon" data-action="zoom-in" title="Zoom in">+</button>
+    </div>
+    <button class="tb-btn" data-action="preview" title="Preview the real site">Preview</button>
+    <button class="tb-btn primary" data-action="export" title="Get the HTML, CSS and JS">Export</button>
+  </header>
+
+  <main class="workspace">
+    <aside class="left-panel" id="left-panel">
+      <nav class="tabs" id="left-tabs">
+        <button data-tab="add" class="active"><span>＋</span>Add</button>
+        <button data-tab="blocks"><span>▤</span>Blocks</button>
+        <button data-tab="layers"><span>☰</span>Layers</button>
+        <button data-tab="pages"><span>❐</span>Pages</button>
+      </nav>
+      <div class="tab-body" id="left-body"></div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="canvas-sizer" id="canvas-sizer">
+        <div class="sc-canvas" id="canvas"></div>
+      </div>
+    </section>
+
+    <aside class="right-panel" id="props"></aside>
+  </main>
+
+  <nav class="mobile-bar">
+    <button data-action="toggle-left">＋ Add</button>
+    <button data-action="toggle-right">⚙ Edit</button>
+    <button data-action="preview">▶ Preview</button>
+    <button data-action="export">⇩ Export</button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <div id="popover-root"></div>
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <input type="file" id="json-input" accept=".json,application/json" hidden>
+
+  <script src="shared/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/left.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

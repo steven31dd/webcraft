@@ -1,0 +1,19 @@
+{
+  "name": "sitecraft",
+  "version": "1.0.0",
+  "description": "A drag-and-drop, Canva-style website builder that exports clean, human-readable HTML, CSS and JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:standalone": "node scripts/build-standalone.js",
+    "export": "node scripts/export-cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
